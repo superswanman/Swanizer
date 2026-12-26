@@ -1,0 +1,22 @@
+# Swanizerが操作してよいアプリの一覧。質問で「今後も許可する」を選ぶと、最後に書き足される。AIに書き換えさせない。
+# The list of apps Swanizer may control. Apps you choose to always allow are added at the end. Never let an AI edit this file.
+#
+#   inject <パス>             操作してよい（DLLを注入する） / allowed to be controlled
+#   inject <パス> | <文字列>  起動時の引数に文字列を含む場合だけ / only if the command line contains the text
+#   skip <パス>               対象が起動する、画面を持たない補助プロセス。注入しない / helper process, not injected
+#
+# 上から順に見て、最初に当てはまった行を使う。skipにも引数の条件を書ける。
+# 相対パスはswanize.exeのフォルダーから。自作のテストアプリは、書かなくても対象になる。
+# Windowsのプログラム、シェル、端末、Claude Codeは、ここに書いても注入しない。
+#
+# 例 / Example:
+#   inject C:\Program Files\Example\Example.exe
+#   skip C:\Program Files\Example\ExampleHelper.exe
+#
+# Electronのアプリは、本体だけに注入し、補助プロセスを除く / For Electron apps, skip the helper processes:
+#   skip C:\Example\App.exe | --type=
+#   inject C:\Example\App.exe
+
+# テスト用 / for tests
+skip monitor.exe
+inject wpfapp\wpfapp.exe

@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <!-- 中間ファイルはソースの中に作らない。SDKより先に決める必要があるため、ここに書く -->
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)..\..\build\wpfapp\</BaseIntermediateOutputPath>
+  </PropertyGroup>
+</Project>
